@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="sans-serif" fill="#163249">
+<rect width="960" height="470" fill="white"/>
+<text x="20" y="27" font-size="18" font-weight="bold">Aircraft rotations from Amsterdam · UTC</text>
+<text x="20" y="49" font-size="14">S = 110 seats     L = 180 seats     Grey = minimum turnaround at the hub</text>
+<text x="20" y="80" font-weight="bold">40 minutes · EUR 173,128 per day · 8 duties</text>
+<path d="M70 105v132" stroke="#dedede"/>
+<text x="70" y="100" text-anchor="middle" font-size="12">06:00</text>
+<path d="M205 105v132" stroke="#dedede"/>
+<text x="205" y="100" text-anchor="middle" font-size="12">09:00</text>
+<path d="M340 105v132" stroke="#dedede"/>
+<text x="340" y="100" text-anchor="middle" font-size="12">12:00</text>
+<path d="M475 105v132" stroke="#dedede"/>
+<text x="475" y="100" text-anchor="middle" font-size="12">15:00</text>
+<path d="M610 105v132" stroke="#dedede"/>
+<text x="610" y="100" text-anchor="middle" font-size="12">18:00</text>
+<path d="M745 105v132" stroke="#dedede"/>
+<text x="745" y="100" text-anchor="middle" font-size="12">21:00</text>
+<path d="M880 105v132" stroke="#dedede"/>
+<text x="880" y="100" text-anchor="middle" font-size="12">24:00</text>
+<text x="20" y="130">S1</text>
+<rect x="242.5" y="112" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="92.5" y="112" width="150.0" height="26" rx="3" fill="#08776f"/>
+<text x="167.5" y="130" text-anchor="middle" fill="white" font-size="14">CPH</text>
+<rect x="572.5" y="112" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="445.0" y="112" width="127.5" height="26" rx="3" fill="#08776f"/>
+<text x="508.75" y="130" text-anchor="middle" fill="white" font-size="14">HAM</text>
+<text x="20" y="163">S2</text>
+<rect x="415.0" y="145" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="268.75" y="145" width="146.25" height="26" rx="3" fill="#08776f"/>
+<text x="341.875" y="163" text-anchor="middle" fill="white" font-size="14">PRG</text>
+<rect x="711.25" y="145" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="602.5" y="145" width="108.75" height="26" rx="3" fill="#08776f"/>
+<text x="656.875" y="163" text-anchor="middle" fill="white" font-size="14">BRU</text>
+<text x="20" y="196">L1</text>
+<rect x="205.0" y="178" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="70.0" y="178" width="135.0" height="26" rx="3" fill="#18578f"/>
+<text x="137.5" y="196" text-anchor="middle" fill="white" font-size="14">BER</text>
+<rect x="430.0" y="178" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="235.0" y="178" width="195.0" height="26" rx="3" fill="#18578f"/>
+<text x="332.5" y="196" text-anchor="middle" fill="white" font-size="14">OSL</text>
+<rect x="677.5" y="178" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="463.75" y="178" width="213.75" height="26" rx="3" fill="#18578f"/>
+<text x="570.625" y="196" text-anchor="middle" fill="white" font-size="14">ARN</text>
+<rect x="842.5" y="178" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="707.5" y="178" width="135.0" height="26" rx="3" fill="#18578f"/>
+<text x="775.0" y="196" text-anchor="middle" fill="white" font-size="14">BER</text>
+<text x="20" y="229">L2</text>
+<rect x="306.25" y="211" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="115.0" y="211" width="191.25" height="26" rx="3" fill="#18578f"/>
+<text x="210.625" y="229" text-anchor="middle" fill="white" font-size="14">VIE</text>
+<rect x="486.25" y="211" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="336.25" y="211" width="150.0" height="26" rx="3" fill="#18578f"/>
+<text x="411.25" y="229" text-anchor="middle" fill="white" font-size="14">ZRH</text>
+<rect x="677.5" y="211" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="520.0" y="211" width="157.5" height="26" rx="3" fill="#18578f"/>
+<text x="598.75" y="229" text-anchor="middle" fill="white" font-size="14">MUC</text>
+<rect x="876.25" y="211" width="30.0" height="26" fill="#d4dfe8"/>
+<rect x="722.5" y="211" width="153.75" height="26" rx="3" fill="#18578f"/>
+<text x="799.375" y="229" text-anchor="middle" fill="white" font-size="14">CPH</text>
+<text x="20" y="285" font-weight="bold">45 minutes · EUR 168,465 per day · 7 duties</text>
+<path d="M70 310v132" stroke="#dedede"/>
+<text x="70" y="305" text-anchor="middle" font-size="12">06:00</text>
+<path d="M205 310v132" stroke="#dedede"/>
+<text x="205" y="305" text-anchor="middle" font-size="12">09:00</text>
+<path d="M340 310v132" stroke="#dedede"/>
+<text x="340" y="305" text-anchor="middle" font-size="12">12:00</text>
+<path d="M475 310v132" stroke="#dedede"/>
+<text x="475" y="305" text-anchor="middle" font-size="12">15:00</text>
+<path d="M610 310v132" stroke="#dedede"/>
+<text x="610" y="305" text-anchor="middle" font-size="12">18:00</text>
+<path d="M745 310v132" stroke="#dedede"/>
+<text x="745" y="305" text-anchor="middle" font-size="12">21:00</text>
+<path d="M880 310v132" stroke="#dedede"/>
+<text x="880" y="305" text-anchor="middle" font-size="12">24:00</text>
+<text x="20" y="335">S1</text>
+<rect x="205.0" y="317" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="70.0" y="317" width="135.0" height="26" rx="3" fill="#08776f"/>
+<text x="137.5" y="335" text-anchor="middle" fill="white" font-size="14">BER</text>
+<rect x="415.0" y="317" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="268.75" y="317" width="146.25" height="26" rx="3" fill="#08776f"/>
+<text x="341.875" y="335" text-anchor="middle" fill="white" font-size="14">PRG</text>
+<rect x="711.25" y="317" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="602.5" y="317" width="108.75" height="26" rx="3" fill="#08776f"/>
+<text x="656.875" y="335" text-anchor="middle" fill="white" font-size="14">BRU</text>
+<text x="20" y="368">S2</text>
+<rect x="306.25" y="350" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="115.0" y="350" width="191.25" height="26" rx="3" fill="#08776f"/>
+<text x="210.625" y="368" text-anchor="middle" fill="white" font-size="14">VIE</text>
+<rect x="572.5" y="350" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="445.0" y="350" width="127.5" height="26" rx="3" fill="#08776f"/>
+<text x="508.75" y="368" text-anchor="middle" fill="white" font-size="14">HAM</text>
+<rect x="842.5" y="350" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="707.5" y="350" width="135.0" height="26" rx="3" fill="#08776f"/>
+<text x="775.0" y="368" text-anchor="middle" fill="white" font-size="14">BER</text>
+<text x="20" y="401">L1</text>
+<rect x="242.5" y="383" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="92.5" y="383" width="150.0" height="26" rx="3" fill="#18578f"/>
+<text x="167.5" y="401" text-anchor="middle" fill="white" font-size="14">CPH</text>
+<rect x="486.25" y="383" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="336.25" y="383" width="150.0" height="26" rx="3" fill="#18578f"/>
+<text x="411.25" y="401" text-anchor="middle" fill="white" font-size="14">ZRH</text>
+<rect x="677.5" y="383" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="520.0" y="383" width="157.5" height="26" rx="3" fill="#18578f"/>
+<text x="598.75" y="401" text-anchor="middle" fill="white" font-size="14">MUC</text>
+<rect x="876.25" y="383" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="722.5" y="383" width="153.75" height="26" rx="3" fill="#18578f"/>
+<text x="799.375" y="401" text-anchor="middle" fill="white" font-size="14">CPH</text>
+<text x="20" y="434">L2</text>
+<rect x="430.0" y="416" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="235.0" y="416" width="195.0" height="26" rx="3" fill="#18578f"/>
+<text x="332.5" y="434" text-anchor="middle" fill="white" font-size="14">OSL</text>
+<rect x="677.5" y="416" width="33.75" height="26" fill="#d4dfe8"/>
+<rect x="463.75" y="416" width="213.75" height="26" rx="3" fill="#18578f"/>
+<text x="570.625" y="434" text-anchor="middle" fill="white" font-size="14">ARN</text>
+</svg>
