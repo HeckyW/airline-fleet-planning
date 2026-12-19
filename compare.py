@@ -1,6 +1,6 @@
 """Generate the README chart and compare the operating plans."""
 from pathlib import Path
-import numpy as np
+
 import planner as p
 
 

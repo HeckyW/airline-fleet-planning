@@ -1,8 +1,12 @@
 """Plan out-and-back rotations from one hub. All time values are UTC minutes."""
+
 import csv
 from pathlib import Path
+
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
+import pyomo.environ as p
+
+from models import crew, solve
 
 
 def minutes(value):
@@ -48,12 +52,21 @@ def assign(value, fleet=FLEET, turn=35):
     """One binary per rotation. 1 uses a large aircraft, 0 a small one."""
     active = occupancy(turn)
     lower = active.sum(axis=1) - fleet[0]
-    result = milp(value[:, 0] - value[:, 1], integrality=1, bounds=Bounds(0, 1),
-                  constraints=LinearConstraint(active, lower, fleet[1]),
-                  options={"mip_rel_gap": 0.0})
-    if not result.success:
-        raise ValueError(result.message)
-    return np.rint(result.x).astype(int)
+    m = p.ConcreteModel()
+    m.large = p.Var(range(len(value)), domain=p.Binary)
+    m.capacity = p.ConstraintList()
+    for row, low in zip(active, lower):
+        m.capacity.add(
+            p.inequality(
+                int(low), sum(m.large[i] for i in np.flatnonzero(row)), fleet[1]
+            )
+        )
+    m.gain = p.Objective(
+        expr=sum(m.large[i] * (value[i, 1] - value[i, 0]) for i in m.large),
+        sense=p.maximize,
+    )
+    solve(m)
+    return np.array([round(p.value(x)) for x in m.large.values()])
 
 
 def tails(plan, fleet=FLEET, turn=35):
@@ -72,18 +85,7 @@ def tails(plan, fleet=FLEET, turn=35):
 
 def pair_crews(plan, limit=600, transfer=45):
     """Cover every rotation with one same-type hub duty of at most two trips."""
-    duties = [(i,) for i in range(len(plan)) if END[i] - START[i] <= limit]
-    duties += [(i, j) for i in range(len(plan)) for j in range(len(plan))
-               if plan[i] == plan[j] and END[i] + transfer <= START[j]
-               and END[j] - START[i] <= limit]
-    if not duties:
-        raise ValueError("No feasible duties")
-    cover = [[int(i in d) for d in duties] for i in range(len(plan))]
-    result = milp(np.ones(len(duties)), integrality=1, bounds=Bounds(0, 1),
-                  constraints=LinearConstraint(cover, 1, 1))
-    if not result.success:
-        raise ValueError(result.message)
-    return [d for d, used in zip(duties, result.x) if used > 0.5]
+    return crew(START, END, plan, limit, transfer)
 
 
 def evaluate(plan, demand):
@@ -95,29 +97,40 @@ def evaluate(plan, demand):
 
 def run(turn=35):
     history, test = sample(60, 42), sample(10000, 43)
-    plans = {"Mean forecast": assign(scores(history.mean(axis=0, keepdims=True)), turn=turn),
-             "Scenarios": assign(scores(history), turn=turn)}
+    plans = {
+        "Mean forecast": assign(scores(history.mean(axis=0, keepdims=True)), turn=turn),
+        "Scenarios": assign(scores(history), turn=turn),
+    }
     results = {}
     for name, plan in plans.items():
         aircraft = tails(plan, turn=turn)
         duties = pair_crews(plan)
         margin, spill = evaluate(plan, test)
         results[name] = margin
-        print(f"{name}: EUR {margin.mean():,.0f}/day | {spill.mean():.1f} unserved/day | "
-              f"{len(duties)} duties | 5th percentile EUR {np.percentile(margin, 5):,.0f}")
+        print(
+            f"{name}: EUR {margin.mean():,.0f}/day | {spill.mean():.1f} unserved/day | "
+            f"{len(duties)} duties | 5th percentile EUR {np.percentile(margin, 5):,.0f}"
+        )
         print("  Aircraft:", *aircraft)
         if name == "Scenarios":
             print("UTC          Trip         Tail  Duty")
             for i, r in enumerate(rows):
                 duty = next(j for j, d in enumerate(duties, 1) if i in d)
-                print(f"{r['start']}-{r['return_time']}  AMS-{r['city']}-AMS  {aircraft[i]}    {duty}")
+                print(
+                    f"{r['start']}-{r['return_time']}  AMS-{r['city']}-AMS  {aircraft[i]}    {duty}"
+                )
     delta = results["Scenarios"] - results["Mean forecast"]
-    print(f"Paired difference EUR {delta.mean():+.1f}/day | "
-          f"win rate {(delta > 0).mean():.1%} | Monte Carlo SE {delta.std(ddof=1)/np.sqrt(len(delta)):.1f}")
+    print(
+        f"Paired difference EUR {delta.mean():+.1f}/day | "
+        f"win rate {(delta > 0).mean():.1%} | Monte Carlo SE {delta.std(ddof=1) / np.sqrt(len(delta)):.1f}"
+    )
 
 
 if __name__ == "__main__":
     import argparse
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--turn", type=int, default=35, help="Hub turnaround in minutes")
+    parser.add_argument(
+        "--turn", type=int, default=35, help="Hub turnaround in minutes"
+    )
     run(parser.parse_args().turn)

@@ -1,6 +1,8 @@
 import unittest
 from itertools import product
+
 import numpy as np
+
 import planner as p
 
 
