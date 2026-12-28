@@ -6,9 +6,15 @@ import numpy as np
 import pyomo.environ as p
 
 
+class InfeasiblePlan(ValueError):
+    """A proven conflict with the scheduling constraints."""
+
+
 def solve(model):
     opt = p.SolverFactory("highs")
     result = opt.solve(model, load_solutions=False, options={"mip_rel_gap": 0.0})
+    if result.solver.termination_condition == p.TerminationCondition.infeasible:
+        raise InfeasiblePlan("No schedule meets the planning constraints")
     if not p.check_optimal_termination(result):
         raise ValueError(f"No optimal plan: {result.solver.termination_condition}")
     model.solutions.load_from(result)
@@ -21,7 +27,7 @@ def partition(n, choices):
     for i in range(n):
         candidates = [model.use[j] for j, trip in enumerate(choices) if i in trip]
         if not candidates:
-            raise ValueError(f"No feasible cover for rotation {i}")
+            raise InfeasiblePlan(f"No feasible cover for rotation {i}")
         model.cover.add(sum(candidates) == 1)
     return model
 
@@ -65,11 +71,35 @@ def propagate(path, start, finish, shocks, minimum=35):
     return total
 
 
-def fleet_plan(start, finish, margins, shocks, fleet, buffer, price, activation):
+def fleet_plan(
+    start,
+    finish,
+    margins,
+    shocks,
+    fleet,
+    buffer,
+    price,
+    activation,
+    *,
+    max_aircraft=None,
+    protected=(),
+):
+    """Protected inbound trips require a 55-minute turn before reuse."""
     feasible = paths(start, finish, 35 + buffer)
+    if protected:
+        feasible = [
+            path
+            for path in feasible
+            if all(
+                i not in protected or start[j] - finish[i] >= 55
+                for i, j in pairwise(path)
+            )
+        ]
     delay = [propagate(path, start, finish, shocks).mean() for path in feasible]
     choices = [(k, j) for k in range(len(fleet)) for j in range(len(feasible))]
     m = partition(len(start), [feasible[j] for k, j in choices])
+    if max_aircraft is not None:
+        m.cap = p.Constraint(expr=sum(m.use.values()) <= max_aircraft)
     m.available = p.ConstraintList()
     for k, count in enumerate(fleet):
         m.available.add(
